@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sziráki Krisztián WebFeladat 3</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            background-color: rgb(177, 123, 123);
+        }
+
+        .center {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .lotto-tabla {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 8px;
+            max-width: 500px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .szam-golyo {
+            height: 40px;
+            line-height: 40px;
+            background-color: #e0e0e0;
+            color: #333;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .szam-golyo:hover {
+            background-color: #ccc;
+        }
+        .szam-golyo.kijelolt {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .info-panel {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .gombok {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.2s, transform 0.1s;
+            margin-right: 10px;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        .btn-tipp {
+            background-color: #1c530670;
+        }
+        .btn-tipp:hover {
+            background-color: #007096;
+        }
+        .btn-huzas {
+            background-color: #f44336;
+        }
+        .btn-huzas:hover {
+            background-color: #da190b;
+        }
+        /* Eredményjelző tábla stílusa */
+        .eredmeny-doboz {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            max-width: 500px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #f44336;
+        }
+        .eredmeny-label {
+            font-size: 1.1rem;
+            margin: 8px 0;
+            color: #333;
+        }
+        .kiemelt {
+            font-weight: bold;
+            color: #f44336;
+        }
+        .talalat-kiemelt {
+            font-weight: bold;
+            color: #4CAF50;
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="center">
+<h2>Ötöslottó - Számválasztó és Automata Generátor</h2>
+    
+    <div class="info-panel" id="szamlalo">A te tippjeid (0/5): -</div>
+    <div class="lotto-tabla" id="tabla"></div>
+    <div class="gombok">
+        <button class="btn-tipp" onclick="generalTippeket()">Véletlen tippek kérése</button>
+        <button class="btn-huzas" onclick="huzas()">Sorsolás (Húzás)!</button>
+    </div>
+    <div class="eredmeny-doboz">
+        <div class="eredmeny-label">Heti nyerőszámok: <span id="nyeroszamok-label" class="kiemelt">-</span></div>
+        <div class="eredmeny-label">Találataid száma: <span id="talalatok-label" class="talalat-kiemelt">0</span></div>
+        <div class="eredmeny-label">Nyereményed:<span id="nyeremeny" class="kiemelt">0</span> Ft</div>
+    </div>
+    </div>
+    
+
+    <script>
+        const tabla = document.getElementById('tabla');
+        const szamlalo = document.getElementById('szamlalo');
+        const nyeroszamokLabel = document.getElementById('nyeroszamok-label');
+        const talalatokLabel = document.getElementById('talalatok-label');
+        const nyeremenyLabel = document.getElementById('nyeremeny');
+
+        let kivalasztottSzamok = [];
+
+        for (let i = 1; i <= 90; i++) {
+            const golyo = document.createElement('div');
+            golyo.classList.add('szam-golyo');
+            golyo.setAttribute('id', `golyo-${i}`);
+            golyo.textContent = i;
+
+
+            golyo.addEventListener('click', function() {
+                kezeldAValasztast(i);
+            });
+
+            tabla.appendChild(golyo);
+        }
+
+     
+        function kezeldAValasztast(szam) {
+            const golyo = document.getElementById(`golyo-${szam}`);
+
+            if (golyo.classList.contains('kijelolt')) {
+                golyo.classList.remove('kijelolt');
+                kivalasztottSzamok = kivalasztottSzamok.filter(s => s !== szam);
+            } else {
+                if (kivalasztottSzamok.length >= 5) {
+                    alert("Maximum 5 számot jelölhetsz meg!");
+                    return;
+                }
+                golyo.classList.add('kijelolt');
+                kivalasztottSzamok.push(szam);
+            }
+            frissitKijelzest();
+        }
+
+
+        function frissitKijelzest() {
+            kivalasztottSzamok.sort((a, b) => a - b);
+            if (kivalasztottSzamok.length > 0) {
+                szamlalo.textContent = `A te tippjeid (${kivalasztottSzamok.length}/5): ${kivalasztottSzamok.join(', ')}`;
+            } else {
+                szamlalo.textContent = `A te tippjeid (0/5): -`;
+            }
+        }
+
+
+        function generalTippeket() {
+            const osszesGolyo = document.querySelectorAll('.szam-golyo');
+            osszesGolyo.forEach(g => g.classList.remove('kijelolt'));
+            kivalasztottSzamok = [];
+
+            while (kivalasztottSzamok.length < 5) {
+                const randomSzam = Math.floor(Math.random() * 90) + 1;
+                
+                if (!kivalasztottSzamok.includes(randomSzam)) {
+                    kivalasztottSzamok.push(randomSzam);
+                    const kivalasztottGolyo = document.getElementById(`golyo-${randomSzam}`);
+                    kivalasztottGolyo.classList.add('kijelolt');
+                }
+            }
+            frissitKijelzest();
+        }
+
+
+        function huzas() {
+
+            if (kivalasztottSzamok.length !== 5) {
+                alert("Kérlek, válassz ki pontosan 5 számot a táblán a húzás előtt!");
+                return;
+            }
+
+            const nyeroSzamok = [];
+
+            // Generálunk 5 egyedi nyerőszámot
+            while (nyeroSzamok.length < 5) {
+                const randomSzam = Math.floor(Math.random() * 90) + 1;
+                if (!nyeroSzamok.includes(randomSzam)) {
+                    nyeroSzamok.push(randomSzam);
+                }
+            }
+            nyeroSzamok.sort((a, b) => a - b);
+
+
+            nyeroszamokLabel.textContent = nyeroSzamok.join(', ');
+
+
+            let talalatokSzama = 0;
+            for (let i = 0; i < kivalasztottSzamok.length; i++) {
+                if (nyeroSzamok.includes(kivalasztottSzamok[i])) {
+                    talalatokSzama++;
+                }
+            }
+
+            talalatokLabel.textContent = talalatokSzama;
+
+            if (talalatokSzama === 5) {
+                alert("ÚRISTEN! TELITALÁLAT! 🎉💰");
+                nyeremenyLabel.textContent = '50000000';
+            }
+            if(talalatokSzama === 0){
+                nyeremenyLabel.textContent = '0';
+            } else if(talalatokSzama === 1){
+                nyeremenyLabel.textContent = '0';
+            } else if(talalatokSzama === 2){
+                nyeremenyLabel.textContent = '5000';
+            } else if(talalatokSzama === 3){
+                nyeremenyLabel.textContent = '100000';
+            } else if(talalatokSzama === 4){
+                nyeremenyLabel.textContent = '5000000';
+                
+            }
+        }
+    </script>
+</body>
+</html>

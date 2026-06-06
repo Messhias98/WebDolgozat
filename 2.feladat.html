@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sziráki Krisztián WebFeladat 2</title>
+    <style>
+        .kep-div {
+            width: 500px;
+            height: 500px;
+            border: 2px solid #333;
+            margin-top: 20px;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+ 
+    <h2>2. Feladat: Kattintható háttérkép</h2>
+    <div id="sandbox"></div>
+
+    <script>
+        const eredetiKep = "https://picsum.photos/id/10/300/200";
+        const masikKep = "https://picsum.photos/id/1025/300/200";
+            
+        function keszitHatteresDiv(eredetiKepUrl, masikKepUrl) {
+            const ujDiv = document.createElement('div');
+            ujDiv.classList.add('kep-div'); 
+            ujDiv.style.backgroundImage = `url('${eredetiKepUrl}')`;
+
+            ujDiv.addEventListener('click', function() {
+                ujDiv.style.backgroundImage = `url('${masikKepUrl}')`;
+
+                setTimeout(() => {
+                    ujDiv.style.backgroundImage = `url('${eredetiKepUrl}')`;
+                }, 2000);
+            });
+            
+            return ujDiv;
+        }   
+
+    
+        const legeneraltDiv = keszitHatteresDiv(eredetiKep, masikKep);
+        document.getElementById('sandbox').appendChild(legeneraltDiv);
+
+    </script>
+</body>
+</html>

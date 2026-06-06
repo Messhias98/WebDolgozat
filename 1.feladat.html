@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Sziráki Krisztián WebFeladat 1</title>
+</head>
+<body>
+
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+
+    <script>
+        (function() {
+    const divek = document.querySelectorAll('body > div');
+    const bodyGyerekek = Array.from(document.body.children);
+    divek.forEach((div, index) => {
+        const bodyIndex = bodyGyerekek.indexOf(div);
+        if (index === 0) {
+            div.textContent = "Első";
+        } else if (index === 4) {
+            div.textContent = "Utolsó";
+        } else if (index === 2) {
+            div.textContent = "Harmadik";
+        } else {
+            div.textContent = bodyIndex;
+        }
+    });
+})();
+    </script>
+</body>
+</html>

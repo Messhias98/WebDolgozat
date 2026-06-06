@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sziráki Krisztián WebFeladat 4</title>
+</head>
+<body>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .input-csoport {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .eredmeny-doboz {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            border-radius: 4px;
+        }
+        .eredmeny-label {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #0b518d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Jónás csokigyára - Full Stack Kereső</h2>
+        <p>Írd be a neveket pontosvesszővel (;) elválasztva a teszteléshez!</p>
+
+        <div class="input-csoport">
+            <label for="frontend-input">Front-end fejlesztők:</label>
+            <input type="text" id="frontend-input" value="Zsiros B. Odon;Koaxk Abel;Heu Reka;Riz Otto">
+        </div>
+
+        <div class="input-csoport">
+            <label for="backend-input">Back-end fejlesztők:</label>
+            <input type="text" id="backend-input" value="Riz Otto;Rabsz Olga;Trab Antal;Koaxk Abel;Winch Eszter">
+        </div>
+
+        <button onclick="futtatSzures()">Full Stack Fejlesztők Szűrése</button>
+
+        <div class="eredmeny-doboz">
+            <div class="eredmeny-label">Eredmény (Visszaadott tömb):</div>
+            <p id="eredmeny-szoveg">Kattints a gombra a futtatáshoz!</p>
+        </div>
+    </div>
+
+    <script>
+
+        function fullStack(frontendSzoveg, backendSzoveg) {
+          
+            const frontendFejlesztok = frontendSzoveg.split(';').map(nev => nev.trim());
+            const backendFejlesztok = backendSzoveg.split(';').map(nev => nev.trim());
+            const kozosFejlesztok = frontendFejlesztok.filter(fejleszto => 
+                fejleszto !== "" && backendFejlesztok.includes(fejleszto)
+            );
+
+            return kozosFejlesztok;
+        }
+
+        function futtatSzures() {
+            const frontendInput = document.getElementById('frontend-input').value;
+            const backendInput = document.getElementById('backend-input').value;
+
+            const eredmenyTomb = fullStack(frontendInput, backendInput);
+
+            const eredmenyKijelzo = document.getElementById('eredmeny-szoveg');
+            
+            if (eredmenyTomb.length > 0) {
+                eredmenyKijelzo.textContent = "[ '" + eredmenyTomb.join("', '") + "' ]";
+            } else {
+                eredmenyKijelzo.textContent = "Nincs közös full stack fejlesztő";
+            }
+            console.log("A függvény által visszaadott natív tömb:", eredmenyTomb);
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
